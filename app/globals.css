@@ -1,26 +1,104 @@
 @import "tailwindcss";
+@import "../styles/vendor/animate.css";
+@import "../styles/vendor/bootstrap.min.css";
+@import "../styles/vendor/owl.carousel.min.css";
+@import "../styles/vendor/owl.theme.default.min.css";
+@import "../styles/vendor/magnific-popup.css";
+@import "../styles/vendor/flaticon.css";
+@import "../styles/vendor/style.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+ * Owl Carousel CSS hides .owl-carousel until .owl-loaded (no jQuery here).
+ * Force the home hero slider visible and stack slides like the original fade carousel.
+ */
+.owl-carousel.home-slider,
+.home-slider.owl-carousel.owl-loaded {
+  display: block !important;
+}
+
+#home-section.hero {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.home-slider.owl-carousel {
+  position: relative;
+  height: 750px;
+  min-height: 750px;
+}
+
+.home-slider.owl-carousel .slider-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 750px;
+  min-height: 750px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+  z-index: 0;
+}
+
+.home-slider.owl-carousel .slider-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Image column uses z-index: -1 in theme; keep copy above it */
+.home-slider.owl-carousel .slider-item .slider-text {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 991.98px) {
+  .home-slider.owl-carousel,
+  .home-slider.owl-carousel .slider-item {
+    height: 650px;
+    min-height: 650px;
+  }
+}
+
+#section-counter.ftco-counter {
+  position: relative;
+  z-index: 2;
+  background-color: #f8f9fa;
+}
+
+/* Bootstrap navbar + Tailwind: ensure collapse menu shows on lg+ */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse.collapse {
+    display: flex !important;
+    flex-basis: auto;
+    align-items: center;
+    height: auto !important;
+    overflow: visible !important;
+    visibility: visible !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-expand-lg .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse.collapse.show {
+    display: block !important;
+  }
 }
